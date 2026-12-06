@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6talk — Pratique inglês conversando</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>6<span>talk</span></h1>
+    <div class="sub" data-i18n="tagline">Pratique inglês conversando — texto e voz em grupo</div>
+  </div>
+  <select id="langSelect" aria-label="Language / Idioma">
+    <option value="pt">Português</option><option value="en">English</option>
+    <option value="es">Español</option><option value="fr">Français</option>
+    <option value="de">Deutsch</option><option value="it">Italiano</option>
+    <option value="zh">中文</option><option value="ja">日本語</option>
+  </select>
+</header>
+<main>
+  <!-- Perfil -->
+  <section id="profileView" class="card">
+    <h2 data-i18n="create_profile">Crie seu perfil</h2>
+    <label data-i18n="nickname">Apelido</label>
+    <input id="nickInput" maxlength="20" data-i18n-ph="nickname_ph" placeholder="Ex.: Fernando">
+    <label data-i18n="level">Nível de inglês</label>
+    <select id="levelSelect">
+      <option value="beginner" data-i18n="beginner">Iniciante</option>
+      <option value="intermediate" data-i18n="intermediate">Intermediário</option>
+      <option value="advanced" data-i18n="advanced">Avançado</option>
+    </select>
+    <label data-i18n="effect">Efeito do apelido (estilo MSN)</label>
+    <div class="effects" id="effectBtns">
+      <button data-fx="none" data-i18n="fx_none">Padrão</button>
+      <button data-fx="glitter">✦ <span data-i18n="fx_glitter">Purpurina</span></button>
+      <button data-fx="rainbow" data-i18n="fx_rainbow">Arco-íris</button>
+      <button data-fx="neon" data-i18n="fx_neon">Neon</button>
+      <button data-fx="gold" data-i18n="fx_gold">Dourado</button>
+      <button data-fx="fire" data-i18n="fx_fire">Fogo</button>
+    </div>
+    <div class="preview" id="nickPreview">6talk</div>
+    <p class="hint" data-i18n="profile_hint">Seu apelido é único neste servidor. Troque o efeito quando quiser, depois de entrar.</p>
+    <button id="enterBtn" data-i18n="enter">Entrar no 6talk</button>
+    <p class="hint" id="profileError" style="color:#f87171"></p>
+  </section>
+
+  <!-- Home -->
+  <section id="homeView" class="hidden">
+    <div class="card">
+      <div class="row"><h2 style="flex:1"><span id="helloName"></span></h2><span class="badge" id="onlineBadge"></span></div>
+      <p class="hint" data-i18n="home_hint">Escolha uma sala de texto ou de voz. Todo mundo que abrir o mesmo endereço entra no mesmo servidor.</p>
+      <h3 data-i18n="text_rooms">Salas de bate-papo (texto)</h3>
+      <div class="roomgrid" id="textRooms"></div>
+      <h3 data-i18n="create_room">Criar sala nova</h3>
+      <div class="composer"><input id="newRoomName" maxlength="40" data-i18n-ph="new_room_name" placeholder="Nome da nova sala"><button id="createRoomBtn" data-i18n="create">Criar</button></div>
+      <h3 data-i18n="voice_rooms">Salas de voz em grupo</h3>
+      <div class="roomgrid" id="voiceRooms"></div>
+      <h3 data-i18n="private_chats">Conversas particulares</h3>
+      <div id="dmList"><p class="hint" data-i18n="dm_hint">Clique no apelido de alguém dentro de uma sala para chamar no particular.</p></div>
+    </div>
+  </section>
+
+  <!-- Chat de texto -->
+  <section id="chatView" class="card hidden">
+    <button class="ghost" id="backHome1">← <span data-i18n="home">Início</span></button>
+    <h2 id="chatTitle" style="margin-top:10px"></h2>
+    <div class="prompt" id="chatPrompt"></div>
+    <div id="messages"></div>
+    <div id="correctionBox"></div>
+    <div class="composer">
+      <input id="msgInput" maxlength="500" data-i18n-ph="type_message" placeholder="Escreva em inglês...">
+      <button id="correctBtn" class="ghost" data-i18n="correct">Corrigir</button>
+      <button id="sendBtn" data-i18n="send">Enviar</button>
+    </div>
+    <p class="hint"><span data-i18n="online_in_room">Na sala:</span> <span id="roomMembers"></span></p>
+  </section>
+
+  <!-- Sala de voz -->
+  <section id="voiceView" class="card hidden">
+    <button class="ghost" id="backHome2">← <span data-i18n="home">Início</span></button>
+    <h2 id="voiceTitle" style="margin-top:10px"></h2>
+    <div class="prompt" id="voicePrompt"></div>
+    <p class="hint"><span data-i18n="in_call">Na chamada:</span> <span id="callTimer">00:00</span></p>
+    <div id="participants"></div>
+    <div class="voicebar">
+      <button id="muteBtn" data-i18n="mute">Mutar</button>
+      <button id="leaveVoiceBtn" class="danger" data-i18n="leave_call">Sair da chamada</button>
+    </div>
+    <p class="hint" id="voiceStatus"></p>
+  </section>
+</main>
+<footer>6talk — <span data-i18n="footer">servidor em tempo real · texto e voz · pratique inglês</span></footer>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
